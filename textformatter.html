@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Text Formatter</title>
+	</head>
+	<body>
+		<input type="text" id="textBox" />
+		<button onclick="uppercase()">UPPERCASE</button>
+		<button onclick="lowercase()">lowercase</button>
+		<button onclick="capitalizeWords()">Capitalize Words</button>
+		<button onclick="trim()">Remove Extra Spaces</button>
+		<button onclick="replace()">Replace Word</button>
+		<button onclick="count()">Count Characters</button>
+		<div>
+			<p><b>Formatted Text:</b> <span id="result"></span></p>
+		</div>
+		<script>
+			const textBox = document.getElementById("textBox");
+			const result = document.getElementById("result");
+
+			function uppercase() {
+				result.innerHTML = textBox.value.toUpperCase();
+			}
+			function lowercase() {
+				result.innerHTML = textBox.value.toLowerCase();
+			}
+			function capitalizeWords() {
+				let textBoxArray = textBox.value.split("");
+				for (let i = 0; i < textBox.value.length; i++) {
+					if (i == 0 || textBox.value.charAt(i - 1) == " ") {
+						textBoxArray[i] = textBoxArray[i].toUpperCase();
+					}
+				}
+				result.innerHTML = textBoxArray.join("");
+			}
+			function trim() {
+				result.innerHTML = textBox.value.trim();
+			}
+			function replace() {
+				let word1 = prompt("Select a Word to be Replace");
+				let word2 = prompt("Select a Word to Replace it");
+				result.innerHTML = textBox.value.replace(word1, word2);
+			}
+			function count() {
+				result.innerHTML = textBox.value.length;
+			}
+		</script>
+	</body>
+</html>
